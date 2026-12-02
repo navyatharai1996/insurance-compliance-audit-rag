@@ -1,0 +1,33 @@
+
+# Python virtual environments
+doc_intelligence/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Secrets and credentials
+.env
+.env.*
+
+# Vector database
+chroma_db/
+
+# Local source documents
+documents/
+
+# VS Code settings
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Temporary Office files
+~$*.docx
+*.tmp
+
+# Project documentation (keep local for now)
+Project Documentation.docx
+
