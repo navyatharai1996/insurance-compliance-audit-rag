@@ -1,0 +1,32 @@
+SYNTHETIC TRAINING DOCUMENT — FICTIONAL AUDIT HISTORY
+Document type: Historical audit findings
+Document ID: AUDIT-TRAIN-001
+Period: Illustrative prior audit cycle
+
+Finding AUD-001 — Risk register review evidence incomplete
+Area: Enterprise risk management
+Observation: Evidence of review was not retained for several risk-register entries.
+Potential impact: Management may be unable to demonstrate that risk assessments were reviewed as scheduled.
+Management action: Introduce a central review tracker and retain owner confirmations.
+Status: Remediation reported as complete; independent validation not included in this training example.
+
+Finding AUD-002 — Claims approval evidence inconsistent
+Area: Claims operations
+Observation: A sample of claims above the delegated threshold did not contain a consistently retrievable approval record.
+Potential impact: The organisation may be unable to demonstrate that decisions were authorised.
+Management action: Configure mandatory approval capture and perform monthly quality checks.
+Status: In progress.
+
+Finding AUD-003 — Periodic access review overdue
+Area: Information security
+Observation: The quarterly user access review was completed late for one system.
+Potential impact: Inappropriate access may remain active longer than intended.
+Management action: Introduce automated reminders and escalation to system owners.
+Status: Closed according to management; independent validation not included in this training example.
+
+Finding AUD-004 — Third-party monitoring evidence not centralised
+Area: Third-party risk
+Observation: Due-diligence records were retained, but ongoing service review evidence was spread across email and team folders.
+Potential impact: Monitoring may be difficult to evidence consistently.
+Management action: Create a central third-party review register.
+Status: Open.

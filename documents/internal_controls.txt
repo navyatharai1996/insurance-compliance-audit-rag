@@ -1,0 +1,23 @@
+SYNTHETIC TRAINING DOCUMENT — NOT AN APPROVED COMPANY CONTROL
+Document type: Internal control descriptions
+Document ID: CTRL-TRAIN-001
+Version: 1.0
+Owner: Illustrative Risk and Compliance Team
+
+Control CTRL-01 — Risk committee oversight
+A risk committee reviews the enterprise risk profile quarterly. The meeting pack records material changes, decisions, assigned actions and overdue actions. The committee chair approves the minutes.
+
+Control CTRL-02 — Enterprise risk register review
+Risk owners review their assigned risk-register entries every six months and confirm changes to risk ratings, controls and treatment plans. The risk team follows up overdue reviews.
+
+Control CTRL-03 — Claims authority checks
+Claims above the delegated approval threshold require approval from an authorised claims manager. The claims system records the approver and decision timestamp.
+
+Control CTRL-04 — User access review
+System owners review access to claims and policy administration systems quarterly. Inappropriate access is removed and the review outcome is retained.
+
+Control CTRL-05 — Supplier due diligence
+New material service providers undergo an initial due-diligence assessment before onboarding. The procurement team records the assessment and approval.
+
+Control CTRL-06 — Customer record retention
+Customer records are retained and disposed of according to the corporate records schedule. The records team performs an annual review of disposal activities.

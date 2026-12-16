@@ -1,0 +1,31 @@
+SYNTHETIC TRAINING DOCUMENT — NOT A REAL REGULATION
+Document type: Regulatory requirements
+Document ID: REG-TRAIN-001
+Version: 1.0
+Effective date: 2026-01-01
+
+Topic: Governance and risk management
+
+Requirement REG-01:
+The insurer should maintain documented governance arrangements that assign clear accountability for material risks. Evidence may include approved governance documents, role descriptions, committee terms of reference and meeting records.
+
+Requirement REG-02:
+The insurer should identify, assess, monitor and report material risks using a documented risk management framework. Evidence may include risk assessments, risk registers, risk appetite statements, monitoring reports and escalation records.
+
+Topic: Claims management
+
+Requirement REG-03:
+Claims decisions should be supported by documented procedures, appropriate decision authority and records explaining material decisions. Evidence may include claims procedures, delegated authority schedules, decision records and quality assurance reviews.
+
+Topic: Information security and privacy
+
+Requirement REG-04:
+Access to sensitive customer and policy information should be restricted according to business need and authorised responsibilities. Evidence may include access-control standards, access reviews, role-permission records and security logs.
+
+Requirement REG-05:
+The organisation should retain records according to approved retention requirements and protect records against unauthorised alteration or disclosure. Evidence may include retention schedules, records-management procedures, access logs and disposal records.
+
+Topic: Third-party risk
+
+Requirement REG-06:
+Material third-party services should be assessed and monitored using a documented process proportionate to the risk. Evidence may include due-diligence assessments, contracts, service reviews, issue logs and remediation tracking.
