@@ -93,77 +93,122 @@ def classify_evidence(search_results):
 
     return classified_evidence
 
+def filter_relevant_evidence(question, classified_evidence):
 
-def generate_answer(question, search_results):
+    relevant_evidence = {
+        "controls": [],
+        "audit_findings": [],
+        "regulations": []
+    }
+
+    keywords = question.lower().split()
+
+    for category, evidence_list in classified_evidence.items():
+
+        for evidence in evidence_list:
+
+            evidence_text = evidence["text"].lower()
+
+            matching_keywords = [
+                word for word in keywords
+                if word in evidence_text
+            ]
+
+            if matching_keywords:
+                relevant_evidence[category].append({
+                    **evidence,
+                    "matched_keywords": matching_keywords
+                })
+
+    return relevant_evidence
+
+
+def generate_answer(question, relevant_evidence):
 
     control_evidence = []
     audit_evidence = []
     regulatory_evidence = []
 
-    # Classify retrieved evidence by source document
-    for rank, (score, record) in enumerate(search_results, start=1):
+    # Build control evidence
+    for evidence in relevant_evidence["controls"]:
 
-        evidence = f"""
-Evidence rank: {rank}
-Similarity score: {score:.4f}
-Source: {record['source']}
-Chunk ID: {record['chunk_id']}
+        control_text = f"""
+Source: {evidence['source']}
+Chunk ID: {evidence['chunk_id']}
+Matched keywords: {evidence['matched_keywords']}
 
 Content:
-{record['text']}
+{evidence['text']}
 """
+        control_evidence.append(control_text)
 
-        if record["source"] == "internal_controls.txt":
-            control_evidence.append(evidence)
+    # Build historical audit evidence
+    for evidence in relevant_evidence["audit_findings"]:
 
-        elif record["source"] == "historical_audit_findings.txt":
-            audit_evidence.append(evidence)
+        audit_text = f"""
+Source: {evidence['source']}
+Chunk ID: {evidence['chunk_id']}
+Matched keywords: {evidence['matched_keywords']}
 
-        elif record["source"] == "regulatory_requirements.txt":
-            regulatory_evidence.append(evidence)
+Content:
+{evidence['text']}
+"""
+        audit_evidence.append(audit_text)
 
-    # Prepare clearly labelled evidence sections
+    # Build regulatory evidence
+    for evidence in relevant_evidence["regulations"]:
+
+        regulatory_text = f"""
+Source: {evidence['source']}
+Chunk ID: {evidence['chunk_id']}
+Matched keywords: {evidence['matched_keywords']}
+
+Content:
+{evidence['text']}
+"""
+        regulatory_evidence.append(regulatory_text)
+
+    # Prepare labelled evidence sections
     context = f"""
 INTERNAL CONTROL EVIDENCE:
-{''.join(control_evidence) if control_evidence else "No control evidence retrieved."}
+{''.join(control_evidence) if control_evidence else "No relevant control evidence found."}
 
 HISTORICAL AUDIT FINDINGS:
-{''.join(audit_evidence) if audit_evidence else "No audit findings retrieved."}
+{''.join(audit_evidence) if audit_evidence else "No relevant audit findings found."}
 
 REGULATORY REQUIREMENTS:
-{''.join(regulatory_evidence) if regulatory_evidence else "No regulatory evidence retrieved."}
+{''.join(regulatory_evidence) if regulatory_evidence else "No relevant regulatory evidence found."}
 """
 
     prompt = f"""
 You are an insurance compliance and audit research assistant.
 
-Answer the user's question using only the retrieved evidence.
+Answer the user's question using ONLY the evidence provided below.
 
 IMPORTANT RULES:
 
-1. Treat internal control descriptions, audit findings and regulatory
-   requirements as three different evidence categories.
+1. Treat internal controls, historical audit findings and
+   regulatory requirements as separate evidence categories.
 
-2. Only identify something as an internal control if it appears in
-   the INTERNAL CONTROL EVIDENCE section.
+2. Only identify something as an internal control if it appears
+   in the INTERNAL CONTROL EVIDENCE section.
 
-3. An audit finding is historical evidence, NOT an internal control.
+3. Historical audit findings are not internal controls.
 
-4. Do not invent relationships between controls, audit findings
-   and regulatory requirements.
+4. Do not invent relationships between evidence records.
 
-5. Do not contradict explicit evidence.
+5. Do not contradict the provided evidence.
 
-6. Distinguish documented facts from potential gaps.
+6. Do not introduce facts that are not documented.
 
-7. If information is unavailable, explicitly state that it is
-   not available in the retrieved evidence.
+7. If information is unavailable, explicitly state that it
+   is not available in the provided evidence.
 
 8. Include source filenames and chunk IDs for factual claims.
 
 9. Do not make final legal compliance or audit conclusions.
 
-RETRIEVED EVIDENCE:
+RETRIEVED AND FILTERED EVIDENCE:
 
 {context}
 
@@ -171,7 +216,7 @@ USER QUESTION:
 
 {question}
 
-Provide your answer using this structure:
+Structure your answer as:
 
 1. Relevant internal controls
 2. Supporting historical audit findings
@@ -205,7 +250,49 @@ EVIDENCE-BASED ANSWER:
 
     return result["response"]
 
+def validate_answer(answer, relevant_evidence):
 
+    validation_results = []
+
+    # Combine all relevant evidence into one text block
+    evidence_text = ""
+
+    for category, evidence_list in relevant_evidence.items():
+
+        for evidence in evidence_list:
+            evidence_text += evidence["text"].lower() + "\n"
+
+    # Check whether important source identifiers appear
+    source_ids = [
+        "ctrl-01",
+        "ctrl-02",
+        "ctrl-03",
+        "ctrl-04",
+        "ctrl-05",
+        "ctrl-06",
+        "aud-001",
+        "aud-002",
+        "aud-003",
+        "aud-004"
+    ]
+
+    for source_id in source_ids:
+
+        if source_id.upper() in answer.upper():
+
+            if source_id in evidence_text:
+
+                validation_results.append(
+                    f"{source_id.upper()}: Source reference found in evidence."
+                )
+
+            else:
+
+                validation_results.append(
+                    f"{source_id.upper()}: WARNING - Source reference not found."
+                )
+
+    return validation_results
 
 # --------------------------------
 # 5. Run the complete RAG pipeline
@@ -218,6 +305,29 @@ search_results = semantic_search(question)
 
 # Classify retrieved evidence
 classified_evidence = classify_evidence(search_results)
+
+# Filter evidence based on question relevance
+relevant_evidence = filter_relevant_evidence(
+    question,
+    classified_evidence
+)
+
+# Display filtered evidence
+print("\nRELEVANCE FILTER RESULTS")
+
+for category, evidence_list in relevant_evidence.items():
+
+    print(f"\n{category.upper().replace('_', ' ')}")
+
+    if not evidence_list:
+        print("No relevant evidence found.")
+        continue
+
+    for evidence in evidence_list:
+        print("Source:", evidence["source"])
+        print("Chunk ID:", evidence["chunk_id"])
+        print("Matched keywords:", evidence["matched_keywords"])
+        print("Text:", evidence["text"])
 
 # Display independently verified evidence categories
 print("\nEVIDENCE CLASSIFICATION")
@@ -247,7 +357,24 @@ for rank, (score, record) in enumerate(search_results, start=1):
     print("Retrieved text:")
     print(record["text"])
 
-answer = generate_answer(question, search_results)
+
+# Generate answer using filtered evidence
+answer = generate_answer(question, relevant_evidence)
 
 print("\nGENERATED ANSWER")
 print(answer)
+
+# Validate source references in the generated answer
+validation_results = validate_answer(
+    answer,
+    relevant_evidence
+)
+
+print("\nANSWER VALIDATION RESULTS")
+
+if not validation_results:
+    print("No control or audit source identifiers found in the answer.")
+
+else:
+    for result in validation_results:
+        print(result)
