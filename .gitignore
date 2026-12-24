@@ -25,7 +25,6 @@ documents/confidential/
 .vscode/
 
 # Temporary Office and operating system files
-~$*.docx
 ~$*.xlsx
 *.tmp
 .DS_Store
